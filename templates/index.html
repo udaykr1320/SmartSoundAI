@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartSound AI | Transport Safety</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♫</div>
+            <div>
+                <h2>SmartSound</h2>
+                <span>AI MONITORING</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="active">⌂ Dashboard</a>
+            <a href="#analyzer">◉ Audio Analyzer</a>
+            <a href="#categories">♫ Sound Categories</a>
+            <a href="#analytics">▥ Analytics</a>
+            <a href="#history-section">◷ History</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            AI System Ready
+        </div>
+
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h2>Transport Safety Dashboard</h2>
+                <p>Intelligent audio classification system</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+        </header>
+
+        <section class="welcome-card">
+            <div>
+                <span class="welcome-tag">AI POWERED MONITORING</span>
+
+                <h1>Listen. Detect. Protect.</h1>
+
+                <p>
+                    Identify important transport sounds using
+                    machine learning and intelligent audio analysis.
+                </p>
+
+                <a href="#analyzer" class="start-button">
+                    Start Analysis →
+                </a>
+            </div>
+
+            <div class="welcome-graphic">♫</div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>🎧</span>
+                <p>Total Analyses</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>🚨</span>
+                <p>Warning Predictions</p>
+                <h2 id="warningCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>🧠</span>
+                <p>AI Model</p>
+                <h2>SVM</h2>
+            </div>
+
+        </section>
+
+        <!-- AUDIO ANALYZER -->
+
+        <section class="panel" id="analyzer">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Audio Analyzer</h2>
+                    <p>Upload and analyze transport recordings.</p>
+                </div>
+
+                <span class="live-badge">● LIVE ANALYSIS</span>
+            </div>
+
+            <div class="upload-area" id="dropArea">
+
+                <div class="upload-icon">♫</div>
+
+                <h3>Upload Your Audio</h3>
+
+                <p>Drag and drop your recording or browse files</p>
+
+                <input type="file" id="audioFile"
+                accept="audio/*" hidden>
+
+                <button class="browse-button" id="browseBtn">
+                    Browse Audio
+                </button>
+
+                <small>Supported formats: WAV, MP3, FLAC, OGG</small>
+
+            </div>
+
+            <div class="audio-preview" id="audioPreview" hidden>
+
+                <p id="fileName">Selected audio</p>
+
+                <canvas id="waveform" height="100"></canvas>
+
+                <audio id="audioPlayer" controls></audio>
+
+            </div>
+
+            <div class="action-buttons">
+
+                <button id="analyzeBtn" class="analyze-button">
+                    ✨ Analyze Audio
+                </button>
+
+                <button id="resetBtn" class="reset-button">
+                    ↻ Reset
+                </button>
+
+            </div>
+
+            <!-- PREDICTION RESULT -->
+
+            <div class="result-card" id="result">
+
+                <div class="result-header">
+                    <h3>Analysis Result</h3>
+                    <span id="resultStatus">Waiting for audio</span>
+                </div>
+
+                <p id="prediction">
+                    Your prediction will appear here.
+                </p>
+
+                <div class="confidence-section">
+
+                    <div class="confidence-label">
+                        <span>Model Confidence</span>
+                        <strong id="confidence">--</strong>
+                    </div>
+
+                    <div class="confidence-layout">
+
+                        <div class="confidence-circle"
+                        id="confidenceCircle">
+
+                            <div class="circle-inner">
+                                <strong id="circleValue">0%</strong>
+                                <small>Confidence</small>
+                            </div>
+
+                        </div>
+
+                        <div class="confidence-details">
+                            <h4>AI Prediction Score</h4>
+                            <p>
+                                Estimated probability assigned by
+                                the trained SVM classification model.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="confidenceBar"></div>
+                    </div>
+
+                </div>
+
+                <div id="alert" class="alert-message">
+                    Upload audio to begin analysis.
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SOUND CATEGORIES -->
+
+        <section class="panel" id="categories">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Sound Categories</h2>
+                    <p>Five classes supported by the AI model.</p>
+                </div>
+            </div>
+
+            <div class="category-grid">
+
+                <div class="category-card alarm">
+                    <span>🚨</span>
+                    <h3>Emergency Alarm</h3>
+                </div>
+
+                <div class="category-card horn">
+                    <span>📢</span>
+                    <h3>Vehicle Horn</h3>
+                </div>
+
+                <div class="category-card brake">
+                    <span>🛑</span>
+                    <h3>Brake Sound</h3>
+                </div>
+
+                <div class="category-card crowd">
+                    <span>👥</span>
+                    <h3>Crowd Noise</h3>
+                </div>
+
+                <div class="category-card normal">
+                    <span>🚌</span>
+                    <h3>Normal Transport</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS -->
+
+        <section class="panel" id="analytics">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Sound Analytics</h2>
+                    <p>Distribution of predicted sound categories.</p>
+                </div>
+
+                <span class="live-badge">AI INSIGHTS</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="soundChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- HISTORY -->
+
+        <section class="panel" id="history-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Analysis History</h2>
+                    <p>Your latest audio predictions.</p>
+                </div>
+
+                <button id="clearHistory" class="clear-button">
+                    Clear History
+                </button>
+            </div>
+
+            <div class="history-list" id="history">
+                <p class="empty-history">
+                    No recordings analyzed yet.
+                </p>
+            </div>
+
+        </section>
+
+        <footer>
+            SmartSound AI | AI-Based Public Transport Safety Monitoring
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
